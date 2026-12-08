@@ -135,6 +135,12 @@ public class StudentFrame extends JFrame {
      * responsive while waiting for the server.
      */
     private void loadPoll() {
+        currentPoll = null;
+        questionLabel.setText("Loading poll...");
+        optionsPanel.removeAll();
+        optionButtons.clear();
+        optionsPanel.revalidate();
+        optionsPanel.repaint();
         setBusy(true);
         statusLabel.setText("Loading the active poll...");
         SwingWorker<PollInfo, Void> worker = new SwingWorker<PollInfo, Void>() {

@@ -205,10 +205,10 @@ public class ServerFrame extends JFrame {
         }
 
         Poll poll = server.createPoll(question, options);
-        serverStatus.setText(server.isRunning()
-                ? "Poll " + poll.getId() + " is available on the running server."
-                : "Poll " + poll.getId() + " created. Start the server when ready.");
         refreshServerInformation();
+        JOptionPane.showMessageDialog(this,
+                "Poll " + poll.getId() + " is ready.",
+                "Poll created", JOptionPane.INFORMATION_MESSAGE);
     }
 
     private void refreshServerInformation() {
@@ -241,8 +241,8 @@ public class ServerFrame extends JFrame {
             resultsArea.setText(results.toString());
         }
 
-        studentsList.setListData(server.getConnectedStudents().toArray(
-                new String[server.getConnectedStudents().size()]));
+        List<String> students = server.getConnectedStudents();
+        studentsList.setListData(students.toArray(new String[students.size()]));
 
         List<String> logs = server.getLogs();
         StringBuilder logText = new StringBuilder();
